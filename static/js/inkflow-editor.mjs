@@ -1,22 +1,12 @@
 import L from "dompurify";
 class k {
-  /**
-   * Returns the current selection object.
-   */
   getSelection() {
     return window.getSelection();
   }
-  /**
-   * Returns the first range of the current selection.
-   */
   getRange() {
     const e = this.getSelection();
     return !e || e.rangeCount === 0 ? null : e.getRangeAt(0);
   }
-  /**
-   * Serializes the current selection into a path-based format relative to a root element.
-   * This allows restoring selection even if the DOM nodes are replaced but the structure is similar.
-   */
   getSelectionPath(e) {
     const t = this.getRange();
     return !t || !e.contains(t.commonAncestorContainer) ? null : {
@@ -26,9 +16,6 @@ class k {
       endOffset: t.endOffset
     };
   }
-  /**
-   * Restores selection from a path-based serialization.
-   */
   restoreSelectionPath(e, t) {
     if (t)
       try {
@@ -59,16 +46,10 @@ class k {
         return null;
     return i;
   }
-  /**
-   * Saves the current selection range.
-   */
   saveSelection() {
     const e = this.getRange();
     return e ? e.cloneRange() : null;
   }
-  /**
-   * Restores a previously saved range.
-   */
   restoreSelection(e) {
     if (!e) return;
     const t = this.getSelection();
@@ -81,37 +62,22 @@ class k {
         console.warn("Interrupted selection restoration:", i);
       }
   }
-  /**
-   * Checks if the selection is within a specific element.
-   */
   isSelectionInElement(e) {
     const t = this.getRange();
     return t ? e.contains(t.commonAncestorContainer) : !1;
   }
-  /**
-   * Clears the current selection.
-   */
   clearSelection() {
     const e = this.getSelection();
     e && e.removeAllRanges();
   }
-  /**
-   * Moves the cursor to the end of the specified element.
-   */
   setCursorAtEnd(e) {
     const t = document.createRange();
     t.selectNodeContents(e), t.collapse(!1), this.restoreSelection(t);
   }
-  /**
-   * Moves the cursor to the start of the specified element.
-   */
   setCursorAtStart(e) {
     const t = document.createRange();
     t.selectNodeContents(e), t.collapse(!0), this.restoreSelection(t);
   }
-  /**
-   * Temporary markers for robust preservation across structural changes.
-   */
   saveSelectionMarkers(e) {
     const t = this.getRange();
     if (!t || !e.contains(t.commonAncestorContainer)) return;
@@ -224,10 +190,6 @@ class M {
   constructor(e) {
     e !== void 0 && this.record(e, null);
   }
-  /**
-   * Records a new state in the history stack.
-   * Clears any "redo" states if we record a new action.
-   */
   record(e, t) {
     if (this.index >= 0 && this.stack[this.index].html === e) {
       this.stack[this.index].selection = t;
@@ -235,27 +197,15 @@ class M {
     }
     this.index < this.stack.length - 1 && (this.stack = this.stack.slice(0, this.index + 1)), this.stack.push({ html: e, selection: t }), this.index++, this.stack.length > this.maxDepth && (this.stack.shift(), this.index--);
   }
-  /**
-   * Returns the previous state if available.
-   */
   undo() {
     return this.index > 0 ? (this.index--, this.stack[this.index]) : null;
   }
-  /**
-   * Returns the next state if available.
-   */
   redo() {
     return this.index < this.stack.length - 1 ? (this.index++, this.stack[this.index]) : null;
   }
-  /**
-   * Checks if undo is possible.
-   */
   canUndo() {
     return this.index > 0;
   }
-  /**
-   * Checks if redo is possible.
-   */
   canRedo() {
     return this.index < this.stack.length - 1;
   }
@@ -666,9 +616,6 @@ class ie {
   }
 }
 class T {
-  /**
-   * Compresses an image file using HTML5 Canvas.
-   */
   static async compressImage(e, t) {
     return new Promise((i, n) => {
       if (e.size <= t * 1024 * 1024 && e.type === "image/webp")
@@ -688,16 +635,12 @@ class T {
           },
           "image/webp",
           0.8
-          // 80% quality is professional standard
         ), URL.revokeObjectURL(o.src);
       }, o.onerror = () => {
         URL.revokeObjectURL(o.src), n(new Error("Failed to load image for compression"));
       };
     });
   }
-  /**
-   * Uploads a file based on editor configuration.
-   */
   static async uploadFile(e, t) {
     const i = e instanceof File ? e.name : "upload.webp";
     if (t.imageEndpoints?.upload) {
@@ -752,7 +695,7 @@ class ne {
   pendingStyles = {};
   observer = null;
   floatingToolbar = null;
-  magicStateMap = /* @__PURE__ */ new Map();
+  magicStateMap = new Map();
   eventListeners = [];
   loaderElement = null;
   isUndoingRedoing = !1;
@@ -760,9 +703,6 @@ class ne {
   constructor(e, t = {}) {
     this.options = t, e ? this.mount(e) : (this.selection = new k(), this.imageManager = new S(this), this.history = new M(""));
   }
-  /**
-   * Mounts the editor to a DOM container.
-   */
   mount(e) {
     if (this.container) {
       console.warn("Inkflow: Editor is already mounted.");
@@ -797,9 +737,6 @@ class ne {
       i && (e.preventDefault(), this.showCodeContextMenu(e.clientX, e.clientY, i));
     });
   }
-  /**
-   * Applies custom theme variables to the editor container.
-   */
   applyTheme(e) {
     const t = this.container, i = {
       primaryColor: "--te-primary-color",
@@ -826,15 +763,9 @@ class ne {
       s && t.style.setProperty(o, s);
     }
   }
-  /**
-   * Toggles dark mode on the editor.
-   */
   setDarkMode(e) {
     this.options.dark = e, e ? (this.container.classList.add("te-dark"), this.floatingToolbar?.setDarkMode(!0)) : (this.container.classList.remove("te-dark"), this.floatingToolbar?.setDarkMode(!1));
   }
-  /**
-   * Destroys the editor instance and cleans up.
-   */
   destroy() {
     this.observer && (this.observer.disconnect(), this.observer = null), this.saveTimeout && clearTimeout(this.saveTimeout), this.historyTimeout && clearTimeout(this.historyTimeout), this.normalizeTimeout && clearTimeout(this.normalizeTimeout), this.imageManager && typeof this.imageManager.destroy == "function" && this.imageManager.destroy(), this.eventListeners.forEach(({ target: e, type: t, handler: i }) => {
       e.removeEventListener(t, i);
@@ -869,9 +800,6 @@ class ne {
       subtree: !0
     });
   }
-  /**
-   * Wraps a raw <img> element in the interactive container
-   */
   wrapImage(e) {
     const t = e.parentElement;
     if (!t) return;
@@ -966,9 +894,6 @@ class ne {
       }
     });
   }
-  /**
-   * Sets up strict character limit enforcement.
-   */
   setupLimitEnforcement() {
     this.editableElement.addEventListener("keydown", (e) => {
       if (!this.options.maxCharCount || !this.options.strictCharLimit) return;
@@ -994,7 +919,6 @@ class ne {
           "x",
           "z",
           "y"
-          // Allow common shortcuts
         ];
         if ((e.ctrlKey || e.metaKey) && i.includes(e.key.toLowerCase()))
           return;
@@ -1002,9 +926,6 @@ class ne {
       }
     });
   }
-  /**
-   * Immediately records a history state if one is pending.
-   */
   flushHistoryRecord() {
     if (this.historyTimeout) {
       clearTimeout(this.historyTimeout), this.historyTimeout = null;
@@ -1067,15 +988,9 @@ class ne {
     const e = document.createElement("div");
     return e.setAttribute("contenteditable", "true"), e.setAttribute("role", "textbox"), e.setAttribute("aria-multiline", "true"), e.setAttribute("spellcheck", "false"), e.classList.add("te-content"), this.options.placeholder ? (e.setAttribute("data-placeholder", this.options.placeholder), e.setAttribute("aria-label", this.options.placeholder)) : e.setAttribute("aria-label", "ویرایشگر متن"), e.style.minHeight = "150px", e.style.outline = "none", e.style.padding = "1rem", e.innerHTML === "" && (e.innerHTML = "<p><br></p>"), e;
   }
-  /**
-   * Focuses the editor.
-   */
   focus() {
     this.editableElement.focus();
   }
-  /**
-   * Executes a command on the current selection.
-   */
   execute(e, t = null) {
     if (e === "createLink") {
       this.createLink(t);
@@ -1100,9 +1015,6 @@ class ne {
     }
     this.normalize(), this.triggerChange();
   }
-  /**
-   * Special handler for links to open them in a new tab when clicked.
-   */
   setupLinkClickHandlers() {
     this.addEventListener(this.editableElement, "click", (e) => {
       const i = e.target.closest("a");
@@ -1113,9 +1025,6 @@ class ne {
       }
     });
   }
-  /**
-   * Magic Format logic: Cycles through aesthetic presets for the entire document.
-   */
   magicFormat() {
     const t = ((this.magicStateMap.get(this.editableElement) || 0) + 1) % 3;
     this.magicStateMap.set(this.editableElement, t);
@@ -1124,9 +1033,6 @@ class ne {
       this.enrichBlockWithEmojis(n), n.tagName === "TABLE" ? this.formatMagicTable(n, t) : n.tagName === "FIGURE" || n.querySelector("img") ? this.formatMagicImage(n, t) : n.tagName.startsWith("H") ? this.formatMagicHeading(n, t) : (n.tagName === "P" || n.tagName === "LI" || n.tagName === "BLOCKQUOTE") && this.formatMagicText(n, t);
     }), this.normalize(), this.history.record(this.editableElement.innerHTML, this.selection.getSelectionPath(this.editableElement)), this.handleInput());
   }
-  /**
-   * Resets all magic formatting (inline styles) from the document.
-   */
   resetMagicFormat() {
     Array.from(this.editableElement.querySelectorAll("p, h1, h2, h3, h4, h5, h6, table, blockquote, figure, li")).forEach((t) => {
       t.removeAttribute("style"), t.querySelectorAll("*").forEach((i) => {
@@ -1136,19 +1042,16 @@ class ne {
   }
   formatMagicTable(e, t) {
     [
-      // State 0: Premium Zebra (Modern Rounded)
       () => {
         e.style.borderCollapse = "separate", e.style.borderRadius = "12px", e.style.overflow = "hidden", e.style.border = "1px solid var(--te-border-color)", e.style.boxShadow = "0 4px 6px -1px rgba(0,0,0,0.1)", e.querySelectorAll("td, th").forEach((n) => {
           n.style.border = "1px solid var(--te-border-color)";
         });
       },
-      // State 1: Clean Minimal (No vertical borders, soft header)
       () => {
         e.style.borderCollapse = "collapse", e.style.borderRadius = "0", e.style.boxShadow = "none", e.style.border = "none", e.style.borderTop = "2px solid var(--te-primary-color)", e.style.borderBottom = "2px solid var(--te-primary-color)", e.querySelectorAll("td, th").forEach((n) => {
           n.style.borderLeft = "none", n.style.borderRight = "none", n.style.borderBottom = "1px solid var(--te-border-color)";
         });
       },
-      // State 2: Ultra Minimal (No borders whatsoever)
       () => {
         e.style.border = "none", e.style.boxShadow = "none", e.style.background = "none", e.style.borderRadius = "0", e.querySelectorAll("td, th").forEach((n) => {
           n.style.border = "none", n.style.padding = "12px 0";
@@ -1160,15 +1063,12 @@ class ne {
     const i = e.querySelector("img");
     if (!i) return;
     [
-      // State 0: Shadow & Rounded
       () => {
         i.style.borderRadius = "12px", i.style.boxShadow = "0 10px 15px -3px rgba(0,0,0,0.1)", i.style.border = "1px solid var(--te-border-color)";
       },
-      // State 1: Thick Border Frame
       () => {
         i.style.borderRadius = "0", i.style.border = "8px solid white", i.style.boxShadow = "0 1px 3px rgba(0,0,0,0.2)";
       },
-      // State 2: Soft Minimal
       () => {
         i.style.borderRadius = "8px", i.style.boxShadow = "none", i.style.border = "none";
       }
@@ -1176,15 +1076,12 @@ class ne {
   }
   formatMagicHeading(e, t) {
     [
-      // State 0: Typography Focus (Modern Weight)
       () => {
         e.style.fontWeight = "800", e.style.color = "var(--te-primary-color)", e.style.letterSpacing = "-0.02em", e.style.border = "none", e.style.marginBottom = "1.5rem";
       },
-      // State 1: Elegant Serif Look (Soft Color)
       () => {
         e.style.fontFamily = "serif", e.style.color = "#4338ca", e.style.fontStyle = "italic", e.style.border = "none", e.style.letterSpacing = "normal";
       },
-      // State 2: All Caps & Spaced (Professional Accent)
       () => {
         e.style.textTransform = "uppercase", e.style.letterSpacing = "0.2em", e.style.color = "#1e1b4b", e.style.fontWeight = "900", e.style.border = "none";
       }
@@ -1192,23 +1089,17 @@ class ne {
   }
   formatMagicText(e, t) {
     [
-      // State 0: Premium Reading Mode
       () => {
         e.style.lineHeight = "2", e.style.fontSize = "1.15rem", e.style.color = "#334155", e.style.fontWeight = "400", e.style.border = "none";
       },
-      // State 1: Soft Highlight Look
       () => {
         e.style.background = "rgba(99, 102, 241, 0.05)", e.style.borderLeft = "4px solid #818cf8", e.style.padding = "1rem 1.5rem", e.style.borderRadius = "8px", e.style.color = "#1e293b";
       },
-      // State 2: Modern Clean Minimal
       () => {
         e.style.fontWeight = "500", e.style.letterSpacing = "0.01em", e.style.color = "#0f172a", e.style.background = "none", e.style.border = "none", e.style.padding = "0.5rem 0";
       }
     ][t]();
   }
-  /**
-   * Enriches text nodes within a block with emojis without breaking HTML structure.
-   */
   enrichBlockWithEmojis(e) {
     const t = {
       success: "✅",
@@ -1233,9 +1124,6 @@ class ne {
       }), s && (n.nodeValue = o);
     }
   }
-  /**
-   * Inserts a table at the current selection.
-   */
   insertTable(e = 3, t = 3) {
     this.focus();
     const i = this.selection.getRange();
@@ -1269,9 +1157,6 @@ class ne {
     }
     this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 }));
   }
-  /**
-   * Adds a row to the currently selected table.
-   */
   addRow() {
     const e = this.getSelectedTable();
     if (!e) return;
@@ -1285,9 +1170,6 @@ class ne {
     const n = this.getSelectedTd();
     n ? n.parentElement?.after(t) : e.appendChild(t), this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 }));
   }
-  /**
-   * Deletes the currently selected row.
-   */
   deleteRow() {
     const e = this.getSelectedTd();
     if (e && e.parentElement) {
@@ -1302,9 +1184,6 @@ class ne {
       }
     }
   }
-  /**
-   * Adds a column to the currently selected table.
-   */
   addColumn() {
     const e = this.getSelectedTable();
     if (!e) return;
@@ -1315,9 +1194,6 @@ class ne {
     }
     this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 }));
   }
-  /**
-   * Deletes the currently selected column.
-   */
   deleteColumn() {
     const e = this.getSelectedTd();
     if (!e) return;
@@ -1349,25 +1225,12 @@ class ne {
     const e = this.getSelectedTd();
     return e ? e.closest("table") : null;
   }
-  /**
-   * Recursively removes a style property from all elements in a fragment.
-   */
   clearStyleRecursive(e, t) {
     const i = document.createTreeWalker(e, NodeFilter.SHOW_ELEMENT);
     let n = i.nextNode();
     for (; n; )
       n.style.getPropertyValue(t) && (n.style.removeProperty(t), n.tagName === "SPAN" && n.style.length === 0 && !n.id && !n.className && n.replaceWith(...Array.from(n.childNodes))), n = i.nextNode();
   }
-  /**
-   * Applies an inline style to the selection.
-   * This is used for properties like font-size (px) and font-family
-   * where execCommand is outdated or limited.
-   */
-  /**
-   * Applies an inline style to the selection.
-   * This is used for properties like font-size (px) and font-family
-   * where execCommand is outdated or limited.
-   */
   setStyle(e, t, i) {
     if (!i) {
       const r = window.getSelection();
@@ -1399,11 +1262,8 @@ class ne {
     }
     return this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 })), s;
   }
-  /**
-   * Applies a style to the block-level containers within the range.
-   */
   setBlockStyle(e, t, i) {
-    const n = ["P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "TD", "TH", "DIV", "BLOCKQUOTE"], o = /* @__PURE__ */ new Set();
+    const n = ["P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "TD", "TH", "DIV", "BLOCKQUOTE"], o = new Set();
     if (Array.from(this.editableElement.querySelectorAll(n.join(","))).forEach((r) => {
       i.intersectsNode(r) && o.add(r);
     }), o.size === 0) {
@@ -1420,10 +1280,6 @@ class ne {
       r.style.setProperty(e, t);
     }), this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 })), i;
   }
-  /**
-   * Creates a link at the current selection.
-   * Ensures the link opens in a new tab with proper security attributes.
-   */
   createLink(e) {
     if (this.focus(), e = e.trim(), /^(javascript|vbscript|data|file):/i.test(e)) {
       console.warn("Security Warning: Blocked malicious URI scheme.");
@@ -1449,9 +1305,6 @@ class ne {
     }
     this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 }));
   }
-  /**
-   * Inserts an image at the current selection.
-   */
   insertImage(e, t, i = !1) {
     this.focus();
     const n = this.selection.getRange();
@@ -1470,28 +1323,16 @@ class ne {
     const a = document.createRange();
     return a.setStart(c, 0), a.setEnd(c, 0), this.selection.restoreSelection(a), this.editableElement.dispatchEvent(new Event("input", { bubbles: !0 })), this.save(), o;
   }
-  /**
-   * Returns the clean and optimized HTML content of the editor.
-   */
   getHTML() {
     const e = this.normalizeHTML(this.editableElement.innerHTML);
     return e === "<p><br></p>" || e === "<p></p>" ? "" : e;
   }
-  /**
-   * Returns the plain text content of the editor.
-   */
   getText() {
     return this.editableElement.innerText || this.editableElement.textContent || "";
   }
-  /**
-   * Returns the current character count based on plain text.
-   */
   getCharCount() {
     return this.getText().replace(/\n$/, "").length;
   }
-  /**
-   * Normalizes the editor's content in-place.
-   */
   normalize() {
     const e = this.editableElement.innerHTML;
     this.selection.saveSelectionMarkers(this.editableElement);
@@ -1499,9 +1340,6 @@ class ne {
     t !== e ? (this.editableElement.innerHTML = t, this.selection.restoreSelectionMarkers(this.editableElement)) : this.selection.removeSelectionMarkers(this.editableElement), this.checkPlaceholder();
   }
   normalizationContainer = null;
-  /**
-   * Internal helper to strictly sanitize HTML strings.
-   */
   sanitize(e) {
     L.addHook("afterSanitizeAttributes", (i) => {
       i.tagName === "A" && (i.setAttribute("target", "_blank"), i.setAttribute("rel", "noopener noreferrer"));
@@ -1567,9 +1405,6 @@ class ne {
     const t = e.tagName;
     return ["P", "DIV", "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR", "FIGURE"].includes(t);
   }
-  /**
-   * Optimizes HTML by fixing invalid nesting and removing redundant tags.
-   */
   normalizeHTML(e) {
     this.normalizationContainer || (this.normalizationContainer = document.createElement("div"));
     const t = this.normalizationContainer;
@@ -1655,7 +1490,6 @@ class ne {
     }
     return t.innerHTML.trim() === "" || t.innerHTML.trim() === "<p><br></p>" || t.innerHTML.trim() === "<p></p>" ? "<p><br></p>" : this.sanitize(t.innerHTML);
   }
-  // Handle paste events to sanitize inherited malware and styles
   handlePaste(e) {
     e.preventDefault();
     let t = (e.clipboardData || window.clipboardData).getData("text/plain"), i = (e.clipboardData || window.clipboardData).getData("text/html");
@@ -1688,28 +1522,16 @@ class ne {
       this.execute("insertHTML", o);
     } else t && this.execute("insertText", t);
   }
-  /**
-   * Sets the HTML content of the editor.
-   */
   setHTML(e) {
     const t = this.sanitize(e);
     this.editableElement.innerHTML = t;
   }
-  /**
-   * Internal access to the editable element.
-   */
   get el() {
     return this.editableElement;
   }
-  /**
-   * Returns the editor options.
-   */
   getOptions() {
     return this.options;
   }
-  /**
-   * Internal helper to handle multiple files.
-   */
   async handleFiles(e) {
     const t = this.options.maxImageSizeMB || 5;
     for (const i of e) {
@@ -2421,7 +2243,7 @@ class se {
   charCountEl = null;
   saveStatusEl = null;
   boundUpdateActiveStates;
-  itemElements = /* @__PURE__ */ new Map();
+  itemElements = new Map();
   constructor(e) {
     this.editor = e, this.container = this.createToolbarElement(), this.boundUpdateActiveStates = this.updateActiveStates.bind(this), this.render();
   }
@@ -2708,7 +2530,7 @@ class ae extends ne {
         this.toolbar?.updateStatus("در حال ذخیره خودکار...", !0), t.onSaving && t.onSaving();
       },
       onSave: (n) => {
-        const o = (/* @__PURE__ */ new Date()).toLocaleString("fa", {
+        const o = (new Date()).toLocaleString("fa", {
           year: "numeric",
           month: "short",
           day: "numeric",
