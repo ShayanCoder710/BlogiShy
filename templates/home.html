@@ -32,7 +32,7 @@
           <div class="blog-card-content">
             <h3>{{ b.title }}</h3>
             <div class="blog-card-meta">
-              <span class="blog-card-author"><span class="avatar" aria-hidden="true">{{ b.user.display_name[:1] }}</span>{{ b.user.display_name }}</span>
+              <span class="blog-card-author">{{ b.user.display_name }}</span>
               <span class="blog-card-date">{{ b.created_at.strftime('%Y-%m-%d') | fa }}</span>
             </div>
           </div>
@@ -58,7 +58,7 @@
         <div class="blog-card-content">
           <h3>{{ b.title }}</h3>
           <div class="blog-card-meta">
-            <span class="blog-card-author"><span class="avatar" aria-hidden="true">{{ b.user.display_name[:1] }}</span>{{ b.user.display_name }}</span>
+            <span class="blog-card-author">{{ b.user.display_name }}</span>
             <span class="blog-card-date">{{ b.created_at.strftime('%Y-%m-%d') | fa }}</span>
           </div>
         </div>

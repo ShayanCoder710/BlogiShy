@@ -7,7 +7,6 @@
   <p class="blog-meta">
     {% if blog.is_public %}<span class="badge badge-public"><i class="bi bi-globe2" aria-hidden="true"></i>عمومی</span>{% else %}<span class="badge badge-private"><i class="bi bi-lock" aria-hidden="true"></i>خصوصی</span>{% endif %}
     <span class="blog-meta-author">
-      <span class="avatar" aria-hidden="true">{{ author.display_name[:1] }}</span>
       <a href="{{ url_for('profile') }}">{{ author.display_name }}</a>
     </span>
     <span class="blog-meta-date"><i class="bi bi-calendar3" aria-hidden="true"></i>{{ blog.created_at.strftime('%Y-%m-%d %H:%M') | fa }}</span>

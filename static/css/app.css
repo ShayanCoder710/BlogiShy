@@ -1199,27 +1199,12 @@ body .eggy > div {
   background-clip: text;
   color: transparent;
 }
-.avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--sky-soft);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-  color: var(--sky-strong);
-  font-size: 0.72rem;
-  font-weight: 800;
-  flex-shrink: 0;
-}
 .blog-card-author {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.blog-card-author .avatar { width: 22px; height: 22px; font-size: 0.68rem; }
 .blog-card-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1257,7 +1242,6 @@ body .eggy > div {
   gap: 8px;
   min-width: 0;
 }
-.blog-meta-author .avatar { width: 28px; height: 28px; font-size: 0.8rem; }
 .blog-meta-author a {
   color: var(--text);
   font-weight: 600;
