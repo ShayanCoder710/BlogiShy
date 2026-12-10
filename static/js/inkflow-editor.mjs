@@ -586,6 +586,7 @@ class ie {
         "درج پیوند",
         [{ id: "url", label: "آدرس", type: "text", placeholder: "https://example.com" }],
         (i) => {
+          this.editor.focus();
           if (this.savedRange) {
             const n = window.getSelection();
             n && (n.removeAllRanges(), n.addRange(this.savedRange));
@@ -1076,6 +1077,10 @@ class ne {
    * Executes a command on the current selection.
    */
   execute(e, t = null) {
+    if (e === "createLink") {
+      this.createLink(t);
+      return;
+    }
     if (this.focus(), document.execCommand(e, !1, t ?? void 0), e === "removeFormat" && (document.execCommand("formatBlock", !1, "p"), this.pendingStyles = {}), e === "magicFormat") {
       this.magicFormat();
       return;
@@ -2518,6 +2523,7 @@ class se {
           "درج پیوند",
           [{ id: "url", label: "آدرس", type: "text", placeholder: "https://example.com" }],
           (n) => {
+            this.editor.focus();
             if (this.savedRange) {
               const o = window.getSelection();
               o && (o.removeAllRanges(), o.addRange(this.savedRange));
