@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="home-hero">
+  <span class="hero-tag"><i class="bi bi-pencil" aria-hidden="true"></i>پلتفرم بلاگ‌نویسی شخصی</span>
   <h1>بنویس و به اشتراک بذار</h1>
   <p>هر کسی می‌تواند یک بلاگ بنویسد و لینک آن را برای دوستش بفرستد. اگر دوست داری، بلاگت عمومی یا خصوصی باشد.</p>
   {% if not current_user %}
@@ -11,10 +12,10 @@
 </section>
 
 <form class="home-search" action="{{ url_for('home') }}" method="get">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+  <i class="bi bi-search" aria-hidden="true"></i>
   <input type="search" name="q" id="home-search-input" value="{{ q if q else '' }}"
          placeholder="جستجو در بلاگ‌های عمومی…" autocomplete="off">
-  <button type="submit" class="home-search-btn"><span>جستجو</span></button>
+  <button type="submit" class="home-search-btn"><span>جستجو</span><i class="bi bi-search" aria-hidden="true"></i></button>
 </form>
 
 {% if q %}
@@ -26,12 +27,12 @@
       {% for b in blogs %}
         <a class="blog-card" href="{{ url_for('view_blog', token=b.token) }}">
           <div class="blog-card-media">
-            {% if b.cover %}<img class="blog-card-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="blog-card-cover blog-card-cover-empty"><span>بی‌تصویر</span></div>{% endif %}
+            {% if b.cover %}<img class="blog-card-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="blog-card-cover blog-card-cover-empty"><i class="bi bi-image" aria-hidden="true"></i><span>بی‌تصویر</span></div>{% endif %}
           </div>
           <div class="blog-card-content">
             <h3>{{ b.title }}</h3>
             <div class="blog-card-meta">
-              <span class="blog-card-author">{{ b.user.display_name }}</span>
+              <span class="blog-card-author"><span class="avatar" aria-hidden="true">{{ b.user.display_name[:1] }}</span>{{ b.user.display_name }}</span>
               <span class="blog-card-date">{{ b.created_at.strftime('%Y-%m-%d') | fa }}</span>
             </div>
           </div>
@@ -39,7 +40,10 @@
       {% endfor %}
     </div>
   {% else %}
-    <p class="muted">موردی با این عبارت پیدا نشد.</p>
+  <div class="empty-state">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <p>موردی با این عبارت پیدا نشد.</p>
+  </div>
   {% endif %}
 </section>
 {% elif blogs %}
@@ -49,12 +53,12 @@
     {% for b in blogs %}
       <a class="blog-card" href="{{ url_for('view_blog', token=b.token) }}">
         <div class="blog-card-media">
-          {% if b.cover %}<img class="blog-card-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="blog-card-cover blog-card-cover-empty"><span>بی‌تصویر</span></div>{% endif %}
+          {% if b.cover %}<img class="blog-card-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="blog-card-cover blog-card-cover-empty"><i class="bi bi-image" aria-hidden="true"></i><span>بی‌تصویر</span></div>{% endif %}
         </div>
         <div class="blog-card-content">
           <h3>{{ b.title }}</h3>
           <div class="blog-card-meta">
-            <span class="blog-card-author">{{ b.user.display_name }}</span>
+            <span class="blog-card-author"><span class="avatar" aria-hidden="true">{{ b.user.display_name[:1] }}</span>{{ b.user.display_name }}</span>
             <span class="blog-card-date">{{ b.created_at.strftime('%Y-%m-%d') | fa }}</span>
           </div>
         </div>
@@ -65,7 +69,10 @@
 {% else %}
 <section class="home-latest">
   <h2>جدیدترین بلاگ‌های عمومی</h2>
-  <p class="muted">هنوز هیچ بلاگ عمومی‌ای وجود ندارد. اولین نفر باش!</p>
+  <div class="empty-state">
+    <i class="bi bi-journals" aria-hidden="true"></i>
+    <p>هنوز هیچ بلاگ عمومی‌ای وجود ندارد. اولین نفر باش!</p>
+  </div>
 </section>
 {% endif %}
 {% endblock %}

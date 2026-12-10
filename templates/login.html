@@ -2,6 +2,7 @@
 {% block title %}ورود &middot; BlogiShy{% endblock %}
 {% block content %}
 <div class="form-card">
+  <div class="form-icon"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></div>
   <h1>ورود</h1>
   <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -13,7 +14,7 @@
       <label for="password">رمز عبور</label>
       <input type="password" id="password" name="password" required placeholder="رمز عبور خود را وارد کنید">
     </div>
-    <button type="submit" class="btn btn-primary btn-block">ورود</button>
+    <button type="submit" class="btn btn-primary btn-block"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>ورود</button>
   </form>
   <p class="muted center">حساب نداری؟ <a href="{{ url_for('register') }}">ثبت نام کن</a></p>
 </div>

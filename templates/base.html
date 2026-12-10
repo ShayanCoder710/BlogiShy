@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}BlogiShy{% endblock %}</title>
 <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon.png') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/inkflow.css', v='26') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v='26') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-icons/bootstrap-icons.min.css', v='27') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inkflow.css', v='27') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v='27') }}">
 </head>
 <body>
 <header class="site-header">
@@ -20,15 +21,15 @@
     <span></span>
   </button>
   <nav class="site-nav" id="site-nav">
-    <a href="{{ url_for('home') }}" {% if request.path == '/' %}class="active"{% endif %}>خانه</a>
+    <a href="{{ url_for('home') }}" {% if request.path == '/' %}class="active"{% endif %}><i class="bi bi-house" aria-hidden="true"></i>خانه</a>
     {% if current_user %}
-      <a href="{{ url_for('write') }}" {% if request.path in ('/write', '/edit') or request.path.startswith('/edit/') %}class="active"{% endif %}>نوشتن بلاگ</a>
-      <a href="{{ url_for('profile') }}" {% if request.path == '/profile' %}class="active"{% endif %}>بلاگ‌های من</a>
-      <a href="{{ url_for('settings') }}" {% if request.path == '/settings' %}class="active"{% endif %}>تنظیمات</a>
-      <a href="{{ url_for('logout') }}">خروج</a>
+      <a href="{{ url_for('write') }}" {% if request.path in ('/write', '/edit') or request.path.startswith('/edit/') %}class="active"{% endif %}><i class="bi bi-pencil-square" aria-hidden="true"></i>نوشتن بلاگ</a>
+      <a href="{{ url_for('profile') }}" {% if request.path == '/profile' %}class="active"{% endif %}><i class="bi bi-journal-text" aria-hidden="true"></i>بلاگ‌های من</a>
+      <a href="{{ url_for('settings') }}" {% if request.path == '/settings' %}class="active"{% endif %}><i class="bi bi-gear" aria-hidden="true"></i>تنظیمات</a>
+      <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>خروج</a>
     {% else %}
-      <a href="{{ url_for('register') }}" {% if request.path == '/register' %}class="active"{% endif %}>ثبت نام</a>
-      <a href="{{ url_for('login') }}" {% if request.path == '/login' %}class="active"{% endif %}>ورود</a>
+      <a href="{{ url_for('register') }}" {% if request.path == '/register' %}class="active"{% endif %}><i class="bi bi-person-plus" aria-hidden="true"></i>ثبت نام</a>
+      <a href="{{ url_for('login') }}" {% if request.path == '/login' %}class="active"{% endif %}><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>ورود</a>
     {% endif %}
   </nav>
 </header>
@@ -37,9 +38,20 @@
   {% block content %}{% endblock %}
 </main>
 
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='images/icon.png') }}" alt="logo">
+      <span>BlogiShy</span>
+    </a>
+    <p>بنویس و به اشتراک بذار؛ پلتفرم سادهٔ بلاگ‌نویسی فارسی</p>
+    <small>© ۱۴۰۵ BlogiShy · لایسنس <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a></small>
+  </div>
+</footer>
+
 {% block scripts %}{% endblock %}
 <script type="module">
-import { Eggy } from "{{ url_for('static', filename='js/eggy.js', v='26') }}";
+import { Eggy } from "{{ url_for('static', filename='js/eggy.js', v='27') }}";
 const toasts = [
 {% with messages = get_flashed_messages(with_categories=true) %}
 {% for cat, msg in messages %}

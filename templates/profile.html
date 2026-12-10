@@ -2,34 +2,38 @@
 {% block title %}بلاگ‌های من &middot; BlogiShy{% endblock %}
 {% block content %}
 <h1>بلاگ‌های <span style="color:var(--sky)">{{ user.display_name }}</span></h1>
-<a class="btn btn-primary" href="{{ url_for('write') }}" style="margin-top:12px;display:inline-block">نوشتن بلاگ جدید</a>
+<a class="btn btn-primary" href="{{ url_for('write') }}" style="margin-top:12px;display:inline-block"><i class="bi bi-plus-lg" aria-hidden="true"></i>نوشتن بلاگ جدید</a>
 {% if blogs %}
 <div class="profile-list">
   {% for b in blogs %}
   <div class="profile-item">
-    {% if b.cover %}<img class="profile-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="profile-cover profile-cover-ph"><span>بدون تصویر</span></div>{% endif %}
+    {% if b.cover %}<img class="profile-cover" src="{{ url_for('cover', name=b.cover) }}" alt="">{% else %}<div class="profile-cover profile-cover-ph"><i class="bi bi-image" aria-hidden="true"></i><span>بدون تصویر</span></div>{% endif %}
     <div class="profile-text">
       <h3>{{ b.title }}</h3>
       <p class="meta">
-        {% if b.is_public %}عمومی{% else %}خصوصی{% endif %} &middot; {{ b.created_at.strftime('%Y-%m-%d') | fa }}
+        {% if b.is_public %}<i class="bi bi-globe2" aria-hidden="true"></i>عمومی{% else %}<i class="bi bi-lock" aria-hidden="true"></i>خصوصی{% endif %}
+        <i class="bi bi-calendar3 meta-dot" aria-hidden="true"></i>{{ b.created_at.strftime('%Y-%m-%d') | fa }}
       </p>
     </div>
     <div class="actions">
-      <a class="btn btn-sm" href="{{ url_for('view_blog', token=b.token) }}">بازدید</a>
-      <a class="btn btn-sm" href="{{ url_for('edit_blog', blog_id=b.id) }}">ویرایش</a>
+      <a class="btn btn-sm" href="{{ url_for('view_blog', token=b.token) }}"><i class="bi bi-eye" aria-hidden="true"></i>بازدید</a>
+      <a class="btn btn-sm" href="{{ url_for('edit_blog', blog_id=b.id) }}"><i class="bi bi-pencil" aria-hidden="true"></i>ویرایش</a>
       <form method="post" action="{{ url_for('toggle_blog', blog_id=b.id) }}" class="inline-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button class="btn btn-sm" type="submit">{% if b.is_public %}خصوصی کن{% else %}عمومی کن{% endif %}</button>
+        <button class="btn btn-sm" type="submit">{% if b.is_public %}<i class="bi bi-lock-fill" aria-hidden="true"></i>خصوصی کن{% else %}<i class="bi bi-globe2" aria-hidden="true"></i>عمومی کن{% endif %}</button>
       </form>
       <form method="post" action="{{ url_for('delete_blog', blog_id=b.id) }}" class="inline-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('این بلاگ حذف شود؟')">حذف</button>
+        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('این بلاگ حذف شود؟')"><i class="bi bi-trash-fill" aria-hidden="true"></i>حذف</button>
       </form>
     </div>
   </div>
   {% endfor %}
 </div>
 {% else %}
-<p class="muted" style="margin-top:20px">هنوز بلاگ ننوشته‌اید.</p>
+<div class="empty-state">
+  <i class="bi bi-journal-x" aria-hidden="true"></i>
+  <p>هنوز بلاگ ننوشته‌اید.</p>
+</div>
 {% endif %}
 {% endblock %}

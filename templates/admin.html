@@ -3,12 +3,12 @@
 {% block content %}
 {% if session.get('admin') %}
 <div class="admin-head">
-  <h1>پنل ادمین</h1>
-  <a class="btn" href="{{ url_for('admin_logout') }}">خروج از پنل</a>
+  <h1><i class="bi bi-shield-check" aria-hidden="true"></i>پنل ادمین</h1>
+  <a class="btn" href="{{ url_for('admin_logout') }}"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>خروج از پنل</a>
 </div>
 
 <div class="admin-section">
-  <h2>کاربرها <span class="count">{{ users|length | fa }}</span></h2>
+  <h2><i class="bi bi-people" aria-hidden="true"></i>کاربرها <span class="count">{{ users|length | fa }}</span></h2>
   <div class="table-wrap">
     <table class="admin-table">
       <thead>
@@ -23,7 +23,7 @@
           <td>
             <form method="post" action="{{ url_for('admin_delete_user', user_id=u.id) }}" onsubmit="return confirm('کاربر «{{ u.username }}» و همه بلاگ‌هایش حذف شود؟')">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button class="btn btn-danger btn-sm" type="submit">حذف</button>
+              <button class="btn btn-danger btn-sm" type="submit"><i class="bi bi-trash-fill" aria-hidden="true"></i>حذف</button>
             </form>
           </td>
         </tr>
@@ -36,7 +36,7 @@
 </div>
 
 <div class="admin-section">
-  <h2>بلاگ‌ها <span class="count">{{ blogs|length | fa }}</span></h2>
+  <h2><i class="bi bi-journals" aria-hidden="true"></i>بلاگ‌ها <span class="count">{{ blogs|length | fa }}</span></h2>
   <div class="table-wrap">
     <table class="admin-table">
       <thead>
@@ -48,17 +48,17 @@
           <td class="num">{{ b.id | fa }}</td>
           <td>{{ b.title }}</td>
           <td dir="ltr">{{ b.user.display_name if b.user else '-' }}</td>
-          <td>{% if b.is_public %}<span class="badge badge-public">عمومی</span>{% else %}<span class="badge badge-private">خصوصی</span>{% endif %}</td>
+          <td>{% if b.is_public %}<span class="badge badge-public"><i class="bi bi-globe2" aria-hidden="true"></i>عمومی</span>{% else %}<span class="badge badge-private"><i class="bi bi-lock" aria-hidden="true"></i>خصوصی</span>{% endif %}</td>
           <td>
             <div class="row-actions">
-              <a class="btn btn-sm" href="{{ url_for('view_blog', token=b.token) }}">بازدید</a>
+              <a class="btn btn-sm" href="{{ url_for('view_blog', token=b.token) }}"><i class="bi bi-eye" aria-hidden="true"></i>بازدید</a>
               <form method="post" action="{{ url_for('admin_toggle_blog', blog_id=b.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class="btn btn-sm" type="submit">{% if b.is_public %}خصوصی کن{% else %}عمومی کن{% endif %}</button>
+                <button class="btn btn-sm" type="submit">{% if b.is_public %}<i class="bi bi-lock-fill" aria-hidden="true"></i>خصوصی کن{% else %}<i class="bi bi-globe2" aria-hidden="true"></i>عمومی کن{% endif %}</button>
               </form>
               <form method="post" action="{{ url_for('admin_delete_blog', blog_id=b.id) }}" onsubmit="return confirm('این بلاگ حذف شود؟')">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class="btn btn-danger btn-sm" type="submit">حذف</button>
+                <button class="btn btn-danger btn-sm" type="submit"><i class="bi bi-trash-fill" aria-hidden="true"></i>حذف</button>
               </form>
             </div>
           </td>
@@ -72,6 +72,7 @@
 </div>
 {% else %}
 <div class="form-card">
+  <div class="form-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
   <h1>ورود ادمین</h1>
   <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

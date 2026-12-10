@@ -3,15 +3,18 @@
 {% block content %}
 {% if blog and blog.url %}
 <div class="share-box">
+  <div class="share-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
   <h1>بلاگ شما منتشر شد</h1>
   <h2>لینک این بلاگ</h2>
   <div class="copy-row">
     <input type="text" id="blog-url" value="{{ blog.url }}" readonly dir="ltr">
-    <button class="btn btn-primary" id="copy-btn" type="button">کپی</button>
+    <button class="btn btn-primary" id="copy-btn" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i><span>کپی</span></button>
   </div>
   <p class="muted">این لینک را برای دوستتان بفرستید تا بلاگ شما را ببیند.</p>
-  <a class="btn" href="{{ url_for('view_blog', token=blog.token) }}">پیش‌نظر</a>
-  <a class="btn" href="{{ url_for('profile') }}">بلاگ‌های من</a>
+  <div class="share-actions">
+    <a class="btn" href="{{ url_for('view_blog', token=blog.token) }}"><i class="bi bi-eye" aria-hidden="true"></i>پیش‌نظر</a>
+    <a class="btn" href="{{ url_for('profile') }}"><i class="bi bi-journals" aria-hidden="true"></i>بلاگ‌های من</a>
+  </div>
 </div>
 {% else %}
 {% if blog %}<h1>ویرایش بلاگ</h1>{% else %}<h1>نوشتن بلاگ</h1>{% endif %}
@@ -28,19 +31,15 @@
     <label for="cover" class="field-label">تصویر کاور <span class="hint-inline">(اختیاری)</span></label>
     <input type="file" id="cover" name="cover" accept="image/*" hidden>
     <div class="cover-dropzone" id="cover-dropzone" role="button" tabindex="0">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
-        <circle cx="8.5" cy="10" r="1.5"/>
-        <path d="M21 15.5 16 10.5 8.5 18"/>
-      </svg>
+      <i class="bi bi-image" aria-hidden="true"></i>
       <span class="cover-dz-text">تصویر را انتخاب کن یا اینجا رها کن</span>
       <span class="cover-dz-sub">PNG یا JPG · نسبت ۱۶:۹ توصیه می‌شود؛ وگرنه خودکار کراپ می‌شود</span>
     </div>
     <div class="cover-preview" id="cover-preview" hidden>
       <img id="cover-preview-img" alt="پیش‌نمایش تصویر کاور">
       <div class="cover-preview-actions">
-        <button type="button" class="btn btn-sm" id="cover-change-btn">تغییر تصویر</button>
-        <button type="button" class="btn btn-danger btn-sm" id="cover-remove-btn">حذف تصویر</button>
+        <button type="button" class="btn btn-sm" id="cover-change-btn"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>تغییر تصویر</button>
+        <button type="button" class="btn btn-danger btn-sm" id="cover-remove-btn"><i class="bi bi-trash" aria-hidden="true"></i>حذف تصویر</button>
       </div>
       <input type="checkbox" name="remove_cover" id="remove-cover" hidden>
     </div>
@@ -50,21 +49,21 @@
   </div>
   <div class="visibility-row">
     <label><input type="radio" name="visibility" value="private"
-      {% if not blog or not blog.is_public %}checked{% endif %}> خصوصی</label>
+      {% if not blog or not blog.is_public %}checked{% endif %}><i class="bi bi-lock-fill" aria-hidden="true"></i>خصوصی</label>
     <label><input type="radio" name="visibility" value="public"
-      {% if blog and blog.is_public %}checked{% endif %}> عمومی</label>
+      {% if blog and blog.is_public %}checked{% endif %}><i class="bi bi-globe2" aria-hidden="true"></i>عمومی</label>
   </div>
   <div class="editor-wrap"><div id="editor"></div></div>
   <input type="hidden" id="body" name="body" value="{{ blog.body if blog else '' }}">
   <button type="submit" class="btn btn-primary btn-block">
-    {% if blog %}ذخیرهٔ تغییرات{% else %}بلاگ را بساز{% endif %}
+    <i class="bi bi-check-lg" aria-hidden="true"></i>{% if blog %}ذخیرهٔ تغییرات{% else %}بلاگ را بساز{% endif %}
   </button>
 </form>
 {% endif %}
 {% endblock %}
 {% block scripts %}
 <script type="importmap">
-{ "imports": { "dompurify": "{{ url_for('static', filename='vendor/dompurify.es.mjs', v='26') }}" } }
+{ "imports": { "dompurify": "{{ url_for('static', filename='vendor/dompurify.es.mjs', v='27') }}" } }
 </script>
 {% if blog and blog.url %}
 <script>
@@ -73,13 +72,13 @@ document.getElementById('copy-btn').addEventListener('click', function () {
   input.select();
   navigator.clipboard.writeText(input.value).then(function () {
     var b = document.getElementById('copy-btn');
-    b.textContent = 'کپی شد';
-    setTimeout(function () { b.textContent = 'کپی'; }, 1500);
+    b.querySelector('span').textContent = 'کپی شد';
+    setTimeout(function () { b.querySelector('span').textContent = 'کپی'; }, 1500);
   });
 });
 </script>
 {% else %}
-<script type="module" src="{{ url_for('static', filename='js/editor-setup.mjs', v='26') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/editor-setup.mjs', v='27') }}"></script>
 <script>
 (function () {
   var fileInput = document.getElementById('cover');

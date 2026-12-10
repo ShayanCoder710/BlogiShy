@@ -4,7 +4,7 @@
 <h1 class="center">تنظیمات حساب</h1>
 <div class="settings-grid">
   <div class="form-card">
-    <h2>پروفایل</h2>
+    <h2><i class="bi bi-person-gear" aria-hidden="true"></i>پروفایل</h2>
     <p class="muted">نام کاربری و اسم شما. اسم روی صفحه‌ی پروفایل و در کنار بلاگ‌ها نمایش داده می‌شود.</p>
     <form method="post">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -21,11 +21,11 @@
         <label for="last_name">نام خانوادگی</label>
         <input type="text" id="last_name" name="last_name" maxlength="50" value="{{ user.last_name or '' }}" placeholder="نام خانوادگی">
       </div>
-      <button type="submit" class="btn btn-primary btn-block">ذخیره‌ی پروفایل</button>
+      <button type="submit" class="btn btn-primary btn-block"><i class="bi bi-check-lg" aria-hidden="true"></i>ذخیره‌ی پروفایل</button>
     </form>
   </div>
   <div class="form-card">
-    <h2>رمز عبور</h2>
+    <h2><i class="bi bi-shield-lock" aria-hidden="true"></i>رمز عبور</h2>
     <p class="muted">رمز عبور فعلی را وارد کنید و یک رمز جدید انتخاب کنید.</p>
     <form method="post">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
